@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For Habibti ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #e6cfc3, #d8a48f, #c47a5c);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  text-align: center;
+  color: #5a3e36;
+}
+
+/* Card */
+.card {
+  background: #f4e1d8;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  width: 90%;
+  max-width: 400px;
+}
+
+h1 {
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+/* Photo */
+.photo-wrapper {
+  position: relative;
+  display: inline-block;
+  margin: 15px 0;
+  overflow: visible;
+}
+
+.main-photo {
+  width: 100%;
+  max-width: 260px;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.photo-heart {
+  position: absolute;
+  font-size: 14px;
+  animation: floatPhotoHeart 2s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes floatPhotoHeart {
+  0% { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--x), -70px) scale(0.5); opacity: 0; }
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+button {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 48px;
+}
+
+#yesBtn {
+  background-color: #c47a5c;
+  color: white;
+  font-weight: bold;
+}
+
+#noBtn {
+  background-color: #e6cfc3;
+  color: #5a3e36;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #f4e1d8;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.8); }
+  to { transform: scale(1); }
+}
+
+/* Intermediate Yes Message */
+.yes-message {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #e6cfc3, #d8a48f);
+  font-size: 2rem;
+  color: #5a3e36;
+  font-weight: bold;
+  animation: fadeIn 1s ease forwards;
+}
+
+/* Final Screen */
+.final-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  background: url('usm-photo.jpg') center/cover no-repeat;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  overflow-y: auto;
+  padding: 30px;
+}
+
+.final-overlay {
+  background: rgba(0,0,0,0.6);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 800px;
+  animation: fadeIn 1.5s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<div class="card" id="mainCard">
+  <h1>Habibti, will you be my Valentine? ❤️</h1>
+
+  <div class="photo-wrapper">
+    <img src="main-c.png" class="main-photo">
+  </div>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+</div>
+
+<div class="yes-message" id="yesMessage">
+  Awww great choice ❤️
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <img src="dont-play1.jpg" width="200" style="border-radius:15px;"><br><br>
+    <p><strong>Stop playing with me 😤</strong></p><br>
+    <button onclick="closeModal()">You lucky I love you… ONE more chance</button>
+  </div>
+</div>
+
+<div class="final-screen" id="finalScreen">
+  <div class="final-overlay">
+    <h1>For My Love</h1>
+    <p style="margin-top:20px; line-height:1.6;">
+This last year hasn’t been easy on either of us, and I understand how much strain it has put on this. I want you to know though, that through every hard and chaotic moment, there’s been one thing I’ve never questioned, I WANT to love you with every action it comes with. I would still choose you in every lifetime.<br><br>
+
+I miss my lips on yours, on your neck, the small hollow of your collarbone, your back, and that beauty spot on the inner part of your left thigh. I want my palm print to be the complimentary piece to your Yin-Yang pizza. I miss being close enough to remind you with a touch how much you mean to me.<br><br>
+
+I appreciate you more than you know. They say to love is to be seen, and I want to witness you, your dreams, and your whole life, for as long as I’m given. There is a love that I know I have to give, and you are the only person I feel it was made for.<br><br>
+
+"Eines ist mir absolut sicher: Ich liebe dich bedingungslos und unwiderruflich"<br><br>
+
+Yours Truly,<br>
+Cornelius' Stepdaddy
+    </p>
+  </div>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const modal = document.getElementById("modal");
+const finalScreen = document.getElementById("finalScreen");
+const mainCard = document.getElementById("mainCard");
+const yesMessage = document.getElementById("yesMessage");
+const music = document.getElementById("bgMusic");
+
+let moveCount = 0;
+let extraChance = false;
+
+document.body.addEventListener("click", () => {
+  music.play().catch(()=>{});
+}, { once: true });
+
+/* Hearts from middle & upper photo */
+const photoWrapper = document.querySelector(".photo-wrapper");
+
+function createPhotoHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("photo-heart");
+  heart.innerHTML = "❤️";
+
+  const randomX = (Math.random() - 0.5) * 120;
+  const randomY = Math.random() * 60 + 20;
+
+  heart.style.setProperty("--x", randomX + "px");
+  heart.style.left = "50%";
+  heart.style.top = randomY + "px";
+
+  photoWrapper.appendChild(heart);
+  setTimeout(() => heart.remove(), 2000);
+}
+setInterval(createPhotoHeart, 700);
+
+/* No movement */
+function moveNoButton() {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+  noBtn.style.position = "fixed";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  moveCount++;
+
+  if (moveCount >= 4 && !extraChance) {
+    setTimeout(() => modal.style.display = "flex", 300);
+  }
+}
+
+noBtn.addEventListener("click", () => {
+  if (!extraChance) {
+    moveNoButton();
+  } else {
+    yesBtn.style.transform = "scale(1.5)";
+    noBtn.style.transform = "translateX(300vw) rotate(20deg)";
+    setTimeout(() => noBtn.style.display = "none", 500);
+  }
+});
+
+function closeModal() {
+  modal.style.display = "none";
+  extraChance = true;
+
+  noBtn.style.position = "relative";
+  noBtn.style.left = "0";
+  noBtn.style.top = "0";
+  noBtn.style.transform = "none";
+  noBtn.style.display = "inline-block";
+}
+
+/* YES FLOW */
+yesBtn.addEventListener("click", () => {
+  mainCard.style.display = "none";
+  yesMessage.style.display = "flex";
+  startConfetti();
+
+  setTimeout(() => {
+    yesMessage.style.display = "none";
+    finalScreen.style.display = "flex";
+  }, 2500);
+});
+
+/* Confetti */
+const canvas = document.getElementById("confettiCanvas");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confettiPieces = [];
+
+function startConfetti() {
+  confettiPieces = [];
+  for (let i = 0; i < 180; i++) {
+    confettiPieces.push({
+      x: canvas.width / 2,
+      y: canvas.height / 2,
+      size: Math.random() * 8 + 4,
+      speedX: (Math.random() - 0.5) * 12,
+      speedY: Math.random() * -12,
+      gravity: 0.4
+    });
+  }
+  animateConfetti();
+  setTimeout(() => confettiPieces = [], 5000);
+}
+
+function animateConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  confettiPieces.forEach(p => {
+    p.x += p.speedX;
+    p.y += p.speedY;
+    p.speedY += p.gravity;
+    ctx.fillStyle = `hsl(${Math.random()*360}, 70%, 60%)`;
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+  });
+  requestAnimationFrame(animateConfetti);
+}
+</script>
+
+</body>
+</html>
